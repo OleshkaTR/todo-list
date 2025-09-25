@@ -93,6 +93,10 @@ button:focus-visible {
   align-items: center;
 }
 
+.create-btn:active {
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
 .separator {
   height: 1px;
   background: #D9D9D9;

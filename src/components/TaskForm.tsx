@@ -92,7 +92,7 @@ export const Form = memo(({ setTodoList }: Props) => {
       <button
         type="submit"
         disabled={disabled}
-        className={`btn ${disabled ? 'btn-secondary' : 'btn-primary'} create-btn flex-shrink-0`}
+        className={`create-btn btn ${disabled ? 'btn-secondary' : 'btn-primary'} flex-shrink-0`}
         aria-label="Close"
       >
         <i className="bi bi-plus"></i>
