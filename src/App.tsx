@@ -1,35 +1,73 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useEffect, useMemo, useState } from 'react';
+
+import { Form } from './components/form';
+import { TaskList } from './components/TaskList';
+
+export type TaskType = {
+  id: string;
+  description: string;
+  createdAt: string;
+  isDone: boolean;
+};
+
+const localStorageKey = 'todoList';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [todoList, setTodoList] = useState<TaskType[]>(() => {
+    const savedTodoList = localStorage.getItem(localStorageKey);
+    return savedTodoList ? JSON.parse(savedTodoList) : []
+  });
+
+  const pendingTasks = useMemo(
+    () => todoList.filter((task) => !task.isDone),
+    [todoList]
+  );
+
+  const doneTasks = useMemo(
+    () => todoList.filter((task) => task.isDone),
+    [todoList]
+  );
+
+  useEffect(() => {
+    localStorage.setItem(localStorageKey, JSON.stringify(todoList));
+  }, [todoList]);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className='d-flex flex-column gap-3'>
+      <header>
+        <h1 className='text-center'>Todolist App</h1>
+      </header>
+
+      <main className='d-flex flex-column gap-3'>
+        <Form setTodoList={setTodoList} />
+
+        <hr className='hr my-0' />
+
+        <section>
+          {pendingTasks.length
+            ? (
+              <TaskList
+                tasks={pendingTasks}
+                setTodoList={setTodoList}
+              />
+            )
+            : <p className='text-center'>You don't have any tasks yet.</p>
+          }
+        </section>
+
+        {!!doneTasks.length && (
+          <section>
+            <h4 className='mb-2'>Done</h4>
+
+            <TaskList
+              tasks={doneTasks}
+              setTodoList={setTodoList}
+            />
+        </section>
+        )}
+      </main>
+    </div>
+  );
 }
 
 export default App
