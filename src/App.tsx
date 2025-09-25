@@ -51,7 +51,7 @@ function App() {
                 setTodoList={setTodoList}
               />
             )
-            : <p className='text-center'>You don't have any tasks yet.</p>
+            : <p className='text-center'>You have no unfinished tasks.</p>
           }
         </section>
 
