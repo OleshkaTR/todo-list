@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
-import { Form } from './components/form';
 import { TaskList } from './components/TaskList';
+import { Form } from './components/TaskForm';
 
 export type TaskType = {
   id: string;

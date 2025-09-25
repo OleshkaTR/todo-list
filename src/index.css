@@ -58,6 +58,10 @@ button:focus-visible {
   box-shadow: none;
 }
 
+.create-input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
 .clear-btn {
   position: absolute;
   top: 50%;

@@ -59,7 +59,7 @@ export const Form = memo(({ setTodoList }: Props) => {
   return(
     <form
       onSubmit={handleTaskCreate}
-      className="d-flex justify-content-between gap-2 overflow-hidden"
+      className="d-flex justify-content-between gap-2"
     >
       <div className="w-100">
         <div className="position-relative">
@@ -71,7 +71,7 @@ export const Form = memo(({ setTodoList }: Props) => {
             onChange={handleTaskDescriptionChange}
             placeholder="New task"
             name="description"
-            className={`form-control shadow-none create-input ${error ? "is-invalid" : ""}`}
+            className={`form-control create-input ${error ? "is-invalid" : ""}`}
           />
 
           {!!taskDescription && (
