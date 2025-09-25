@@ -1,6 +1,6 @@
 import { memo, useState, type ChangeEvent, type Dispatch, type FormEvent, type SetStateAction } from "react";
 
-import type { TaskType } from "../App";
+import type { TaskType } from "../lib/utils";
 
 import { getFormattedCurrentTime } from "../lib/utils";
 

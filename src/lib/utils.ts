@@ -8,5 +8,17 @@ export const getFormattedCurrentTime = () => {
   const hours = String(now.getHours()).padStart(2, '0');
   const minutes = String(now.getMinutes()).padStart(2, '0');
 
-  return `${day}.${month}.${year} ${hours}.${minutes}`;
+  return `${day}.${month}.${year} ${hours}:${minutes}`;
 };
+
+export type TaskType = {
+  id: string;
+  description: string;
+  createdAt: string;
+  isDone: boolean;
+};
+
+export const getTasksByStatus = (tasks: TaskType[], done: boolean) =>
+  tasks
+    .filter((task) => task.isDone === done)
+    .sort((a, b) => Number(b.id) - Number(a.id)); 

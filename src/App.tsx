@@ -3,12 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { TaskList } from './components/TaskList';
 import { Form } from './components/TaskForm';
 
-export type TaskType = {
-  id: string;
-  description: string;
-  createdAt: string;
-  isDone: boolean;
-};
+import { getTasksByStatus, type TaskType } from "./lib/utils";
 
 const localStorageKey = 'todoList';
 
@@ -18,15 +13,9 @@ function App() {
     return savedTodoList ? JSON.parse(savedTodoList) : []
   });
 
-  const pendingTasks = useMemo(
-    () => todoList.filter((task) => !task.isDone),
-    [todoList]
-  );
+  const pendingTasks = useMemo(() => getTasksByStatus(todoList, false), [todoList]);
 
-  const doneTasks = useMemo(
-    () => todoList.filter((task) => task.isDone),
-    [todoList]
-  );
+  const doneTasks = useMemo(() => getTasksByStatus(todoList, true), [todoList]);
 
   useEffect(() => {
     localStorage.setItem(localStorageKey, JSON.stringify(todoList));

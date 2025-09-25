@@ -1,6 +1,8 @@
 import { memo, useCallback, type Dispatch, type SetStateAction } from "react";
-import type { TaskType } from "../App";
+
 import { Task } from "./Task";
+
+import type { TaskType } from "../lib/utils";
 
 type Props = {
   tasks: TaskType[];
